@@ -3,41 +3,41 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK 25'
-        maven 'Maven-3.9'
+        jdk 'JDK17'
+        maven 'Maven3'
     }
 
     environment {
-        DOCKER_USER = 'sakshisunil1/jenkins'
-        IMAGE_NAME = 'latest'
+        DOCKER_USER = 'YOUR_DOCKERHUB_USERNAME'
+        IMAGE_NAME = 'calculator'
     }
 
     stages {
 
         stage('Tools and Environment') {
             steps {
-                sh 'java -version'
-                sh 'mvn -version'
-                sh 'docker --version'
-                sh 'git --version'
+                bat 'java -version'
+                bat 'mvn -version'
+                bat 'docker --version'
+                bat 'git --version'
             }
         }
 
         stage('Build') {
             steps {
-                sh 'mvn clean package'
+                bat 'mvn clean package'
             }
         }
 
         stage('Test') {
             steps {
-                sh 'mvn test'
+                bat 'mvn test'
             }
         }
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t $DOCKER_USER/$IMAGE_NAME:latest .'
+                bat 'docker build -t %DOCKER_USER%/%IMAGE_NAME%:latest .'
             }
         }
 
@@ -48,15 +48,16 @@ pipeline {
                     usernameVariable: 'USER',
                     passwordVariable: 'PASS'
                 )]) {
-                    sh 'echo "$PASS" | docker login -u "$USER" --password-stdin'
+                    bat 'docker login -u %USER% -p %PASS%'
                 }
             }
         }
 
         stage('Docker Push') {
             steps {
-                sh 'docker push $DOCKER_USER/$IMAGE_NAME:latest'
+                bat 'docker push %DOCKER_USER%/%IMAGE_NAME%:latest'
             }
         }
     }
 }
+
