@@ -48,7 +48,11 @@ pipeline {
                     usernameVariable: 'DH_USER',
                     passwordVariable: 'DH_PASS'
                 )]) {
-                    powershell '$env:DH_PASS | docker login -u $env:DH_USER --password-stdin'
+                    powershell '''
+                        Write-Host "Username: [$env:DH_USER]"
+                        Write-Host "Password length: $($env:DH_PASS.Length)"
+                        $env:DH_PASS.Trim() | docker login -u $env:DH_USER.Trim() --password-stdin
+                    '''
                 }
             }
         }
