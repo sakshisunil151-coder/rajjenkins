@@ -1,5 +1,3 @@
-
-
 pipeline {
     agent any
 
@@ -9,10 +7,11 @@ pipeline {
     }
 
     environment {
-    DOCKER_USER = 'sakshisunil1'
-    IMAGE_NAME = 'calculator'
-    PATH = "C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
-}
+        DOCKER_USER = 'sakshisunil1'
+        IMAGE_NAME = 'calculator'
+
+        PATH = "C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+    }
 
     stages {
 
@@ -47,10 +46,10 @@ pipeline {
             steps {
                 withCredentials([usernamePassword(
                     credentialsId: 'dockerhub',
-                    usernameVariable: 'USER',
-                    passwordVariable: 'PASS'
+                    usernameVariable: 'DH_USER',
+                    passwordVariable: 'DH_PASS'
                 )]) {
-                    bat 'docker login -u %USER% --password-stdin < nul'
+                    bat 'echo %DH_PASS% | docker login -u %DH_USER% --password-stdin'
                 }
             }
         }
@@ -61,5 +60,14 @@ pipeline {
             }
         }
     }
-}
 
+    post {
+        success {
+            echo 'BUILD SUCCESSFUL! Docker image pushed to Docker Hub.'
+        }
+
+        failure {
+            echo 'BUILD FAILED! Check the Jenkins console output.'
+        }
+    }
+}
