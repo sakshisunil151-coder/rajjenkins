@@ -9,7 +9,6 @@ pipeline {
     environment {
         DOCKER_USER = 'sakshisunil1'
         IMAGE_NAME = 'calculator'
-
         PATH = "C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
@@ -49,7 +48,7 @@ pipeline {
                     usernameVariable: 'DH_USER',
                     passwordVariable: 'DH_PASS'
                 )]) {
-                    bat 'echo %DH_PASS% | docker login -u %DH_USER% --password-stdin'
+                    powershell '$env:DH_PASS | docker login -u $env:DH_USER --password-stdin'
                 }
             }
         }
@@ -62,10 +61,12 @@ pipeline {
     }
 
     post {
+        always {
+            bat 'docker logout'
+        }
         success {
             echo 'BUILD SUCCESSFUL! Docker image pushed to Docker Hub.'
         }
-
         failure {
             echo 'BUILD FAILED! Check the Jenkins console output.'
         }
