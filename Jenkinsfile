@@ -1,10 +1,11 @@
 
+
 pipeline {
     agent any
 
     tools {
-        jdk 'JDK25'
-        maven 'Maven3.9'
+        jdk 'JDK 25'
+        maven 'Maven-3.9'
     }
 
     environment {
@@ -48,7 +49,7 @@ pipeline {
                     usernameVariable: 'USER',
                     passwordVariable: 'PASS'
                 )]) {
-                    bat 'docker login -u %USER% -p %PASS%'
+                    bat 'docker login -u %USER% --password-stdin < nul'
                 }
             }
         }
