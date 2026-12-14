@@ -9,9 +9,10 @@ pipeline {
     }
 
     environment {
-        DOCKER_USER = 'YOUR_DOCKERHUB_USERNAME'
-        IMAGE_NAME = 'calculator'
-    }
+    DOCKER_USER = 'sakshisunil1'
+    IMAGE_NAME = 'calculator'
+    PATH = "C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+}
 
     stages {
 
