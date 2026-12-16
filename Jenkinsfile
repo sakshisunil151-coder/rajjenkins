@@ -52,6 +52,10 @@ pipeline {
                         $password = $env:DH_PASS.Trim()
 
                         $password | docker login -u $username --password-stdin
+
+                        if ($LASTEXITCODE -ne 0) {
+                            exit 1
+                        }
                     '''
                 }
             }
