@@ -2,12 +2,12 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK 25'
-        maven 'Maven-3.9'
+        jdk 'JDK21'
+        maven 'Maven3'
     }
 
     environment {
-        DOCKER_USER = 'sakshisunil1'
+        DOCKER_USER = 'sakshisunil1/rakshi'
         IMAGE_NAME = 'calculator'
         PATH = "C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
